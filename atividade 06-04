@@ -1,0 +1,61 @@
+fun main() {
+    val tarefas = mutableListOf<String>()
+    var opcao: Int
+
+    do {
+        println("\n=== MENU ===")
+        println("1 - Adicionar tarefa")
+        println("2 - Concluir tarefa")
+        println("3 - Listar tarefas pendentes")
+        println("0 - Sair")
+        print("Escolha uma opção: ")
+
+        opcao = readLine()!!.toInt()
+
+        when (opcao) {
+            1 -> {
+                print("Digite a nova tarefa: ")
+                val tarefa = readLine()!!
+                tarefas.add(tarefa)
+                println("Tarefa adicionada com sucesso!")
+            }
+
+            2 -> {
+                if (tarefas.isEmpty()) {
+                    println("Não há tarefas para concluir.")
+                } else {
+                    println("Tarefas pendentes:")
+                    for (i in tarefas.indices) {
+                        println("${i + 1} - ${tarefas[i]}")
+                    }
+
+                    print("Digite o número da tarefa concluída: ")
+                    val indice = readLine()!!.toInt() - 1
+
+                    if (indice in tarefas.indices) {
+                        println("Tarefa '${tarefas[indice]}' concluída!")
+                        tarefas.removeAt(indice)
+                    } else {
+                        println("Número inválido!")
+                    }
+                }
+            }
+
+            3 -> {
+                if (tarefas.isEmpty()) {
+                    println("Nenhuma tarefa pendente 🎉")
+                } else {
+                    println("Tarefas pendentes:")
+                    tarefas.forEachIndexed { index, tarefa ->
+                        println("${index + 1} - $tarefa")
+                    }
+                }
+            }
+
+            0 -> println("Saindo do sistema...")
+
+            else -> println("Opção inválida!")
+        }
+
+    } while (opcao != 0)
+}
